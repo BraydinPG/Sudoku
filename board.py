@@ -48,7 +48,11 @@ class Board:
 
     def select(self, row, col):
         """Mark the cell at (row, col) as selected cell"""
-        pass
+        if self.selected is not None:
+            self.selected.selected = False
+        self.selected = self.cells[rows][col]
+        self.selected.selected = True
+
 
     def click(self, x, y):
         """Return the (row,col) of clicked cell, or None if (x,y) outside the board"""
