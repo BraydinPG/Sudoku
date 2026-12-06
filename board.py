@@ -56,7 +56,9 @@ class Board:
 
     def click(self, x, y):
         """Return the (row,col) of clicked cell, or None if (x,y) outside the board"""
-        pass
+        if 0 <= x < 9 * CELL_SIZE and 0 <= y < 9 * CELL_SIZE:
+            return y// CELL_SIZE, X // Cell_SIZE
+        return None
 
     def clear(self):
         """Clears the selected cells value and sketch only if player has filled it in"""
