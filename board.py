@@ -1,5 +1,6 @@
 import pygame
 from sudoku_generator import SudokuGenerator
+from cell import Cell
 
 class Board:
     """Represents the sudoku board. A 9x9 grid of cells plus logic for playing"""
@@ -24,6 +25,12 @@ class Board:
         self.solution = [row[:] for row in gen.get_board()]
         gen.remove_cells()
         self.board = gen.get_board()
+        self.cells = []
+        for row in range(9):
+            cell_row = []
+            for col in range(9):
+                cell_row.append(Cell(self.board[row][col], row, col, self.screen))
+            self.cells.append(cell_row)
 
     def draw(self):
         """Draw the grid lines and every cell"""
