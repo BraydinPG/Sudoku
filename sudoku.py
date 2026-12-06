@@ -78,7 +78,17 @@ def main():
                         board = Board(BOARD_WIDTH, BOARD_HEIGHT, screen, difficulty)
                         game_menu = False
                         game_running = True
-
+            
+            elif game_running and event.type == pygame.MOUSEBUTTONDOWN:
+                if exit_button.clickable(event.pos):
+                    pygame.quit()
+                    sys.exit()
+                elif reset_button.clickable(event.pos):
+                    board.reset_to_original()
+                elif restart_button.clickable(event.pos):
+                    board = None
+                    game_running = False
+                    game_menu = True
 
         screen.fill(BACKGROUND_COLOR)
         if game_menu:
@@ -87,6 +97,9 @@ def main():
                 button.draw()
         elif game_running:
             board.draw()
+            exit_button.draw()
+            restart_button.draw()
+            reset_button.draw()
 
         pygame.display.update()
         clock.tick(60)
