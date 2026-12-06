@@ -44,3 +44,6 @@ class Cell: #A single cell in the Sudoku board
             font = pygame.font.Font(None, 28)
             text = font.render(str(self.sketched_value), True, GRAY)
             self.screen.blit(text, (x + 5, y + 5))
+
+        if self.selected:#outlined slected cell in red
+            pygame.draw.rect(self.screen,RED, rect, 3)
