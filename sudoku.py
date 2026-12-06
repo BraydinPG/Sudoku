@@ -57,7 +57,7 @@ def main():
 
     #states
     game_menu = True
-    game_running = True
+    game_running = False
     board = None
 
     while True:
