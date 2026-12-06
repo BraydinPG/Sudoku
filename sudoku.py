@@ -55,6 +55,11 @@ def main():
     hard_button = Button(370, 380, "HARD", screen)
     difficulty_buttons = {"easy": easy_button, "medium": medium_button, "hard": hard_button}
 
+    #game screen buttons (bottom strip under the board)
+    reset_button = Button(30, 548, "RESET", screen)
+    restart_button = Button(200, 548, "RESTART", screen)
+    exit_button = Button(370, 548, "EXIT", screen)
+
     #states
     game_menu = True
     game_running = False
@@ -73,7 +78,8 @@ def main():
                         board = Board(BOARD_WIDTH, BOARD_HEIGHT, screen, difficulty)
                         game_menu = False
                         game_running = True
- 
+
+
         screen.fill(BACKGROUND_COLOR)
         if game_menu:
             draw_welcome(screen)
