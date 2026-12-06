@@ -1,6 +1,6 @@
 import pygame
 from sudoku_generator import SudokuGenerator
-from cell import Cell
+from cell import Cell, Cell_SIZE,BLACK
 
 class Board:
     """Represents the sudoku board. A 9x9 grid of cells plus logic for playing"""
@@ -32,9 +32,19 @@ class Board:
                 cell_row.append(Cell(self.board[row][col], row, col, self.screen))
             self.cells.append(cell_row)
 
-    def draw(self):
-        """Draw the grid lines and every cell"""
-        pass
+    def draw(self): #Draw the grid lines and every cell
+        for row in self.cells:
+            for cell in row:
+                cell.draw()
+            
+        for i in range(10):
+            thickness = r if i % 3 == 0 else 1
+            position = i * Cell_SIZE
+            pygame.draw.line(self.screen,BLACK, (0, position),(9 * Cell_SIZE, position), thickness)
+            pygame.draw.line(self.screen,BLACK, (position, 0),(position, 9 * Cell_SIZE), thickness)
+
+            if self.selected is not None: #Redraw the selected cell so grid lines dont cover red outline
+                self.slected.draw()
 
     def select(self, row, col):
         """Mark the cell at (row, col) as selected cell"""
