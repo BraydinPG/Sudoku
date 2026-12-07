@@ -80,7 +80,10 @@ def main():
                         game_running = True
             
             elif game_running and event.type == pygame.MOUSEBUTTONDOWN:
-                if exit_button.clickable(event.pos):
+                position = board.click(*event.pos)
+                if position is not None:
+                    board.select(*position)
+                elif exit_button.clickable(event.pos):
                     pygame.quit()
                     sys.exit()
                 elif reset_button.clickable(event.pos):
