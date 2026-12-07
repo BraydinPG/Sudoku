@@ -13,7 +13,7 @@ class Board:
         self.screen = screen
         self.difficulty = difficulty
         self.selected = None   
-        """no cell is selected until the player clicks one"""
+        # no cell is selected until the player clicks one
         if difficulty == "easy":
             self.removed_cells = 30
         elif difficulty == "medium":
@@ -111,16 +111,17 @@ class Board:
     def check_board(self):
         """Return True if every row, column and 3x3 box contains 1-9 exactly once"""
         self.update_board()
-        """All 9 rows must have the numbers 1-9 w/ no repeats"""
+        # All 9 rows must have the numbers 1-9 w/ no repeats
         for row in self.board:
             if sorted(row) != [1,2,3,4,5,6,7,8,9]:
                 return False
-        #Same test for the columns but first a column has to be gathered from each row
+        # Same test for the columns but first a column has to be gathered from each row
         for col in range(9):
             column = [self.board[row][col] for row in range(9)]
             if sorted(column) != [1,2,3,4,5,6,7,8,9]:
                 return False
-        #Same test for each 3x3 box. Boxes built by stepping by 3, landing on each box's top left corner and going 3 over and 3 down
+        # Same test for each 3x3 box. Boxes built by stepping by 3, landing on each box's top left corner and going 3
+        # over and 3 down
         for start_row in range(0, 9, 3):
             for start_col in range(0, 9, 3):
                 box = []

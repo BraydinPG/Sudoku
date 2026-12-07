@@ -1,7 +1,7 @@
 import pygame 
-"""Python library that handles opening window, drawing shapes and text"""
+# Python library that handles opening window, drawing shapes and text
 
-"""Assigning names for colors"""
+# Assigning names for colors
 CELL_SIZE = 60
 BLACK = (0,0,0)
 WHITE = (255,255,255)
@@ -36,7 +36,7 @@ class Cell:
         rect = pygame.Rect(x, y, CELL_SIZE,CELL_SIZE) 
         #Creates rectangle with specified dimensions x,y with height and width cell size
 
-        #Draw background screen and outlindes
+        #Draw background screen and outlines
         pygame.draw.rect(self.screen, WHITE, rect)
         pygame.draw.rect(self.screen,LIGHT_GRAY,rect, 1)
 
