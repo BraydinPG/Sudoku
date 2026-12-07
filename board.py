@@ -1,6 +1,6 @@
 import pygame
 from sudoku_generator import SudokuGenerator
-from cell import Cell, Cell_SIZE,BLACK
+from cell import Cell, CELL_SIZE,BLACK
 
 class Board:
     """Represents the sudoku board. A 9x9 grid of cells plus logic for playing"""
@@ -12,7 +12,8 @@ class Board:
         self.height = height
         self.screen = screen
         self.difficulty = difficulty
-        self.selected = None        # no cell is selected until the player clicks one
+        self.selected = None   
+        """no cell is selected until the player clicks one"""
         if difficulty == "easy":
             self.removed_cells = 30
         elif difficulty == "medium":
@@ -21,8 +22,7 @@ class Board:
             self.removed_cells = 50
         gen = SudokuGenerator(9, self.removed_cells)
         gen.fill_values()
-        # copies every row so removing cells later doesn't erase the solution
-        self.solution = [row[:] for row in gen.get_board()]
+        """copies every row so removing cells later doesn't erase the solution"""        self.solution = [row[:] for row in gen.get_board()]
         gen.remove_cells()
         self.board = gen.get_board()
         self.cells = []
@@ -32,32 +32,33 @@ class Board:
                 cell_row.append(Cell(self.board[row][col], row, col, self.screen))
             self.cells.append(cell_row)
 
-    def draw(self): #Draw the grid lines and every cell
+    def draw(self): 
+        """Draw the grid lines and every cell"""
         for row in self.cells:
             for cell in row:
                 cell.draw()
             
         for i in range(10):
-            thickness = r if i % 3 == 0 else 1
-            position = i * Cell_SIZE
-            pygame.draw.line(self.screen,BLACK, (0, position),(9 * Cell_SIZE, position), thickness)
-            pygame.draw.line(self.screen,BLACK, (position, 0),(position, 9 * Cell_SIZE), thickness)
+            thickness = 4 if i % 3 == 0 else 1
+            position = i * CELL_SIZE
+            pygame.draw.line(self.screen,BLACK, (0, position),(9 * CELL_SIZE, position), thickness)
+            pygame.draw.line(self.screen,BLACK, (position, 0),(position, 9 * CELL_SIZE), thickness)
 
-            if self.selected is not None: #Redraw the selected cell so grid lines dont cover red outline
-                self.slected.draw()
+        if self.selected is not None: #Redraw the selected cell so grid lines dont cover red outline
+            self.selected.draw()
 
     def select(self, row, col):
         """Mark the cell at (row, col) as selected cell"""
         if self.selected is not None:
             self.selected.selected = False
-        self.selected = self.cells[rows][col]
+        self.selected = self.cells[row][col]
         self.selected.selected = True
 
 
     def click(self, x, y):
         """Return the (row,col) of clicked cell, or None if (x,y) outside the board"""
         if 0 <= x < 9 * CELL_SIZE and 0 <= y < 9 * CELL_SIZE:
-            return y// CELL_SIZE, X // Cell_SIZE
+            return y// CELL_SIZE, x // CELL_SIZE
         return None
 
     def clear(self):
@@ -109,16 +110,16 @@ class Board:
     def check_board(self):
         """Return True if every row, column and 3x3 box contains 1-9 exactly once"""
         self.update_board()
-        # all 9 rows must have the numbers 1-9 w/ no repeats
+        """All 9 rows must have the numbers 1-9 w/ no repeats"""
         for row in self.board:
             if sorted(row) != [1,2,3,4,5,6,7,8,9]:
                 return False
-        # same test for the columns but first a column has to be gathered from each row
+        """Same test for the columns but first a column has to be gathered from each row"""
         for col in range(9):
             column = [self.board[row][col] for row in range(9)]
             if sorted(column) != [1,2,3,4,5,6,7,8,9]:
                 return False
-        # same test for each 3x3 box. Boxes built by stepping by 3, landing on each box's top left corner and going 3 over and 3 down
+        """Same test for each 3x3 box. Boxes built by stepping by""" 3, landing on each box's top left corner and going 3 over and 3 down
         for start_row in range(0, 9, 3):
             for start_col in range(0, 9, 3):
                 box = []
