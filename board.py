@@ -114,12 +114,12 @@ class Board:
         for row in self.board:
             if sorted(row) != [1,2,3,4,5,6,7,8,9]:
                 return False
-        """Same test for the columns but first a column has to be gathered from each row"""
+        #Same test for the columns but first a column has to be gathered from each row
         for col in range(9):
             column = [self.board[row][col] for row in range(9)]
             if sorted(column) != [1,2,3,4,5,6,7,8,9]:
                 return False
-        """Same test for each 3x3 box. Boxes built by stepping by""" 3, landing on each box's top left corner and going 3 over and 3 down
+        #Same test for each 3x3 box. Boxes built by stepping by 3, landing on each box's top left corner and going 3 over and 3 down
         for start_row in range(0, 9, 3):
             for start_col in range(0, 9, 3):
                 box = []
