@@ -76,9 +76,15 @@ def main():
     restart_button = Button(200, 548, "RESTART", screen)
     exit_button = Button(370, 548, "EXIT", screen)
 
+    #end screen buttons (centered)
+    end_exit_button = Button(200, 360, "EXIT", screen)
+    end_restart_button = Button(200, 360, "RESTART", screen)
+
     #states
     game_menu = True
     game_running = False
+    game_over = False
+    won = False
     board = None
 
     while True:
@@ -128,10 +134,25 @@ def main():
                         if sketched != 0:
                             board.place_number(sketched)
                             board.update_board()
+                            #board is full, so check if it was solved right
+                            if board.is_full():
+                                won = board.check_board()
+                                game_running = False
+                                game_over = True
 
                     #backspace or delete clears the cell
                     elif event.key in (pygame.K_BACKSPACE, pygame.K_DELETE):
                         board.clear()
+
+            #end screen: exit if won, restart if lost
+            if game_over and event.type == pygame.MOUSEBUTTONDOWN:
+                if won and end_exit_button.clickable(event.pos):
+                    pygame.quit()
+                    sys.exit()
+                elif not won and end_restart_button.clickable(event.pos):
+                    board = None
+                    game_over = False
+                    game_menu = True
 
         screen.fill(BACKGROUND_COLOR)
         if game_menu:
@@ -143,6 +164,13 @@ def main():
             exit_button.draw()
             restart_button.draw()
             reset_button.draw()
+        elif game_over:
+            if won:
+                text_render("Game Won!", TEXT_COLOR, 70, (SCREEN_WIDTH // 2, 240), screen)
+                end_exit_button.draw()
+            else:
+                text_render("Game Over :(", TEXT_COLOR, 70, (SCREEN_WIDTH // 2, 240), screen)
+                end_restart_button.draw()
 
         pygame.display.update()
         clock.tick(60)
