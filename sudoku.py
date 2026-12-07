@@ -52,10 +52,12 @@ class Button:
         self.screen = screen
 
     def draw(self):
+        '''draws buttons and labels'''
         pygame.draw.rect(self.screen, BUTTON_COLOR, self.rect, border_radius=8)
         text_render(self.text, BUTTON_TEXT_COLOR, 32, self.rect.center, self.screen)
 
     def clickable(self, pos):
+        '''returns True if clicked in correct pos'''
         return self.rect.collidepoint(pos)
 
 def main():
@@ -120,15 +122,12 @@ def main():
                 if event.key in (pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT):
                     move_selection(board, event.key)
 
-                
                 elif board.selected is not None and board.selected.editable:
-                    
                     if pygame.K_1 <= event.key <= pygame.K_9:
                         board.sketch(event.key - pygame.K_0)
                     elif pygame.K_KP1 <= event.key <= pygame.K_KP9:
                         board.sketch(event.key - pygame.K_KP1 + 1)
 
-                    
                     elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
                         sketched = board.selected.sketched_value 
                         if sketched != 0:
