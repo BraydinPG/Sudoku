@@ -114,6 +114,25 @@ def main():
                 if event.key in (pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT):
                     move_selection(board, event.key)
 
+                #only cells that started empty can be changed
+                elif board.selected is not None and board.selected.editable:
+                    #number keys 1-9 (top row or numpad) sketch a number
+                    if pygame.K_1 <= event.key <= pygame.K_9:
+                        board.sketch(event.key - pygame.K_0)
+                    elif pygame.K_KP1 <= event.key <= pygame.K_KP9:
+                        board.sketch(event.key - pygame.K_KP1 + 1)
+
+                    #enter places the sketched number
+                    elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                        sketched = board.selected.sketched_value  #check this name matches B's Cell
+                        if sketched != 0:
+                            board.place_number(sketched)
+                            board.update_board()
+
+                    #backspace or delete clears the cell
+                    elif event.key in (pygame.K_BACKSPACE, pygame.K_DELETE):
+                        board.clear()
+
         screen.fill(BACKGROUND_COLOR)
         if game_menu:
             draw_welcome(screen)
