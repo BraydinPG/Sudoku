@@ -27,6 +27,22 @@ def text_render(text, color, size, pos, screen):
     surf = font.render(str(text), True, color)
     screen.blit(surf, surf.get_rect(center=pos))
 
+def move_selection(board, key):
+    '''moves the selected cell with the arrow keys, staying on the board'''
+    if board.selected is None:
+        board.select(0, 0)
+        return
+    row, col = board.selected.row, board.selected.col
+    if key == pygame.K_UP and row > 0:
+        row -= 1
+    elif key == pygame.K_DOWN and row < 8:
+        row += 1
+    elif key == pygame.K_LEFT and col > 0:
+        col -= 1
+    elif key == pygame.K_RIGHT and col < 8:
+        col += 1
+    board.select(row, col)
+
 #clickable buttons
 class Button:
     '''creates buttons and positions'''
@@ -89,6 +105,14 @@ def main():
                     board = None
                     game_running = False
                     game_menu = True
+                else:
+                    clicked = board.click(*event.pos)
+                    if clicked is not None:
+                        board.select(*clicked)
+
+            if game_running and event.type == pygame.KEYDOWN:
+                if event.key in (pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT):
+                    move_selection(board, event.key)
 
         screen.fill(BACKGROUND_COLOR)
         if game_menu:
